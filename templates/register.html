@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Daftar{% endblock %}{% block content %}
+<div class="auth-wrap"><section class="auth-card"><span class="eyebrow">MULAI PERJALANAN BELAJARMU</span><h1>Buat akun siswa</h1><p class="muted">Daftar untuk menyimpan progres dan hasil belajarmu.</p>
+<form method="post"><label>Nama lengkap</label><input name="name" required placeholder="Nama lengkap"><label>Email</label><input type="email" name="email" required placeholder="nama@email.com"><label>Kata sandi</label><input type="password" name="password" minlength="6" required placeholder="Minimal 6 karakter"><button class="btn primary full">Buat akun</button></form>
+<p class="auth-switch">Sudah punya akun? <a href="{{ url_for('login') }}">Masuk</a></p></section></div>
+{% endblock %}

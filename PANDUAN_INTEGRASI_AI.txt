@@ -1,0 +1,21 @@
+PANDUAN INTEGRASI AI - HARDWARE LEARN AI
+
+1. Simpan/copy file model_hardware_learn_ai.pkl yang sudah kamu latih ke folder ini (sejajar dengan app.py).
+2. Buka CMD pada folder hardware_learn_ai.
+3. Jalankan: py -m pip install -r requirements.txt
+4. Jalankan: py app.py
+5. Buka browser: http://127.0.0.1:5000
+6. Login, lakukan pretest, buka setiap materi dan tekan tombol "Simpan penyelesaian materi" setelah mempelajarinya, lalu lakukan posttest.
+7. Halaman hasil akan menampilkan prediksi Random Forest dan nilai fitur yang benar-benar direkam aplikasi.
+
+FITUR INPUT MODEL
+- pretest_score: nilai pretest terakhir (atau nilai tes saat ini jika belum ada pretest).
+- practice_score: nilai tes non-pretest terakhir; jika belum ada, memakai nilai tes saat ini.
+- study_time_minutes: akumulasi waktu halaman materi terbuka sampai pengguna menekan tombol penyelesaian. Waktu dibatasi maksimum 79 menit karena rentang dataset pelatihan.
+- quiz_attempts: jumlah percobaan tes yang tersimpan, dibatasi maksimum 8 sesuai rentang dataset.
+- completion_rate: persentase dari empat modul materi yang sudah ditandai selesai.
+
+CATATAN PENTING
+Dataset pelatihan adalah dataset sintetis/simulasi, bukan data siswa nyata. Akurasi 75% yang pernah diperoleh hanya berlaku pada pembagian data uji sintetis (60 data) dan tidak membuktikan akurasi pada siswa sesungguhnya. Prediksi pada aplikasi adalah prototipe eksperimental. Untuk penelitian/penggunaan nyata, kumpulkan data siswa dengan prosedur dan izin yang sesuai, lalu latih dan evaluasi ulang model.
+
+Jika muncul "File model tidak ditemukan", pastikan model_hardware_learn_ai.pkl ada di folder yang sama dengan app.py. Jangan hapus hardware_learn.db karena berisi akun dan riwayat aplikasi.

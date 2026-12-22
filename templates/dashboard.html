@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block content %}
+<section class="page-heading"><div><span class="eyebrow">RUANG BELAJAR SISWA</span><h1>Halo, {{ session.get('name') }} 👋</h1><p class="muted">Siap mengenal lebih jauh perangkat keras komputer?</p></div><a class="btn primary" href="{{ url_for('materials') }}">Lanjut belajar →</a></section>
+<section class="stats">
+  <article class="stat"><span>Pretest terakhir</span><strong>{{ pre.score if pre else '—' }}{% if pre %}<small>/100</small>{% endif %}</strong><small>{{ 'Sudah dikerjakan' if pre else 'Belum dikerjakan' }}</small></article>
+  <article class="stat"><span>Posttest terakhir</span><strong>{{ post.score if post else '—' }}{% if post %}<small>/100</small>{% endif %}</strong><small>{{ 'Sudah dikerjakan' if post else 'Belum dikerjakan' }}</small></article>
+  <article class="stat"><span>Total aktivitas tes</span><strong>{{ attempts|length }}</strong><small>Aktivitas terbaru</small></article>
+</section>
+<h2 class="section-title">Mulai perjalanan belajar</h2>
+<section class="quick-grid">
+  <a class="quick-card" href="{{ url_for('quiz', test_type='pretest') }}"><span class="quick-icon">✎</span><h3>Pretest</h3><p>Ukur pengetahuan awal sebelum mempelajari materi.</p><b>Mulai pretest →</b></a>
+  <a class="quick-card" href="{{ url_for('materials') }}"><span class="quick-icon">▤</span><h3>Materi belajar</h3><p>Kenali berbagai komponen dan fungsi perangkat keras.</p><b>Buka materi →</b></a>
+  <a class="quick-card" href="{{ url_for('quiz', test_type='posttest') }}"><span class="quick-icon">✓</span><h3>Posttest</h3><p>Evaluasi pemahaman setelah mempelajari materi.</p><b>Mulai posttest →</b></a>
+</section>
+{% if attempts %}<h2 class="section-title">Aktivitas terbaru</h2><div class="table-wrap"><table><tr><th>Tes</th><th>Nilai</th><th>Benar</th><th>Waktu</th></tr>{% for a in attempts %}<tr><td>{{ a.test_type|capitalize }}</td><td><b>{{ a.score }}</b></td><td>{{ a.correct }}/{{ a.total }}</td><td>{{ a.created_at }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}

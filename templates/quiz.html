@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}{{ test_type|capitalize }}{% endblock %}{% block content %}
+<section class="page-heading"><div><span class="eyebrow">EVALUASI PEMBELAJARAN</span><h1>{{ 'Pretest' if test_type=='pretest' else 'Posttest' }}</h1><p class="muted">{{ 'Kerjakan untuk mengetahui pemahaman awalmu.' if test_type=='pretest' else 'Ukur pemahamanmu setelah mempelajari materi.' }} Pilih satu jawaban untuk setiap soal.</p></div><div class="quiz-count">10 <small>PERTANYAAN</small></div></section>
+<form method="post" id="quiz-form">
+{% for q, options, answer in questions %}
+{% set q_index = loop.index0 %}
+<section class="question-card"><div class="question-number">PERTANYAAN {{ loop.index }}</div><h3>{{ q }}</h3><div class="option-list">
+{% for option in options %}<label class="option"><input type="radio" name="q{{ q_index }}" value="{{ loop.index0 }}" required><span>{{ option }}</span></label>{% endfor %}
+</div></section>
+{% endfor %}
+<button class="btn primary" type="submit">Kirim jawaban dan lihat hasil →</button></form>
+{% endblock %}

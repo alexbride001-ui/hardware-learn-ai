@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Hasil tes{% endblock %}{% block content %}
+<section class="result-card"><span class="eyebrow">HASIL {{ result.type|upper }}</span><h1>Tes selesai, {{ session.get('name') }}!</h1><div class="score-circle"><strong>{{ result.score }}</strong><span>NILAI</span></div><p class="lead">Jawaban benar {{ result.correct }} dari {{ result.total }} pertanyaan.</p>
+<div class="prediction-panel"><span class="tag">HASIL PREDIKSI MODEL RANDOM FOREST</span><h2>{{ level }}</h2><p>{{ recommendation }}</p>
+{% if confidence is not none %}<small>Tingkat keyakinan model pada kelas terpilih: {{ confidence }}%.</small>{% endif %}
+{% if prediction_error %}<p class="muted">Keterangan teknis: {{ prediction_error }}</p>{% endif %}</div>
+{% if features %}<section class="content-card" style="margin-top:18px"><h2>Data yang digunakan model</h2><div class="example-list">{% for key, value in features.items() %}<div class="example-item"><span>✓</span>{{ key|replace('_',' ')|title }}: {{ value }}{% if key == 'completion_rate' %}%{% elif key == 'study_time_minutes' %} menit{% endif %}</div>{% endfor %}</div></section>{% endif %}
+<p class="muted" style="margin-top:14px">Catatan akademik: model dilatih dan diuji menggunakan dataset sintetis/simulasi sebanyak 300 baris, bukan data siswa nyata. Hasil prediksi ini merupakan prototipe eksperimental dan perlu divalidasi dengan data nyata sebelum digunakan untuk mengambil keputusan pembelajaran.</p>
+<div class="actions center"><a class="btn primary" href="{{ url_for('materials') }}">Kembali ke materi</a><a class="btn ghost" href="{{ url_for('dashboard') }}">Dashboard</a></div></section>
+{% endblock %}

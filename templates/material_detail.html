@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}{% block content %}
+<a class="back-link" href="{{ url_for('materials') }}">← Kembali ke materi</a><section class="content-card"><span class="eyebrow">MATERI PEMBELAJARAN</span><h1>{{ title }}</h1><p class="lead">{{ description }}</p><h2>Contoh perangkat</h2><div class="example-list">{% for item in examples %}<div class="example-item"><span>✓</span>{{ item }}</div>{% endfor %}</div><div class="info-note">Pelajari nama dan fungsi setiap perangkat. Setelah selesai, tekan tombol di bawah agar aktivitas belajar tercatat dalam sistem adaptif.</div>
+<form method="post"><button class="btn primary" type="submit">{{ 'Simpan penyelesaian materi' if not completed else 'Selesaikan / catat sesi belajar' }} →</button></form>
+<p class="muted" style="margin-top:12px">Status saat ini: {{ 'Materi pernah diselesaikan' if completed else 'Belum ditandai selesai' }}.</p></section>
+{% endblock %}

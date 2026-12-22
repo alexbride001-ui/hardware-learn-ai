@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Beranda · Hardware Learn AI{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow">ADAPTIVE LEARNING FOR JUNIOR HIGH SCHOOL</span>
+    <h1>Belajar perangkat keras komputer dengan cara yang <em>lebih personal.</em></h1>
+    <p>Pelajari komponen komputer, ukur pemahamanmu, dan dapatkan rekomendasi belajar sesuai perkembanganmu.</p>
+    <div class="actions"><a class="btn primary" href="{{ url_for('register') }}">Mulai belajar <span>→</span></a><a class="btn ghost" href="{{ url_for('login') }}">Saya sudah punya akun</a></div>
+  </div>
+  <div class="hero-art"><div class="chip">CPU</div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-label">COMPUTER<br>HARDWARE</div><div class="floating-card">✦ Pembelajaran adaptif</div></div>
+</section>
+<section class="feature-grid">
+  <article class="feature"><div class="feature-icon">01</div><h3>Kenali komponen</h3><p>Pelajari perangkat input, proses, output, dan penyimpanan.</p></article>
+  <article class="feature"><div class="feature-icon">02</div><h3>Ukur pemahaman</h3><p>Kerjakan pretest dan posttest untuk melihat perkembangan belajar.</p></article>
+  <article class="feature"><div class="feature-icon">03</div><h3>Belajar adaptif</h3><p>Dapatkan rekomendasi belajar berdasarkan hasil analisis.</p></article>
+</section>
+{% endblock %}

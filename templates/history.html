@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Riwayat belajar{% endblock %}{% block content %}
+<section class="page-heading"><div><span class="eyebrow">PERKEMBANGANMU</span><h1>Riwayat hasil belajar</h1><p class="muted">Semua hasil tes yang tersimpan pada akunmu.</p></div></section>
+<div class="table-wrap"><table><tr><th>Jenis tes</th><th>Nilai</th><th>Jawaban benar</th><th>Tanggal</th></tr>{% for a in attempts %}<tr><td>{{ a.test_type|capitalize }}</td><td><b>{{ a.score }}</b></td><td>{{ a.correct }}/{{ a.total }}</td><td>{{ a.created_at }}</td></tr>{% else %}<tr><td colspan="4">Belum ada riwayat tes.</td></tr>{% endfor %}</table></div>
+{% endblock %}

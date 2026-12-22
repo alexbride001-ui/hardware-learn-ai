@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Materi{% endblock %}{% block content %}
+<section class="page-heading"><div><span class="eyebrow">MODUL PEMBELAJARAN</span><h1>Kenali perangkat keras komputer</h1><p class="muted">Pilih kategori untuk mulai mempelajari fungsi dan contohnya.</p></div></section>
+<section class="material-grid">
+<a class="material-card" href="{{ url_for('material_detail', topic='input') }}"><div class="material-visual input">⌨</div><span class="tag">MODUL 01</span><h2>Perangkat Input</h2><p>Perangkat untuk memasukkan data dan instruksi.</p><b>Pelajari materi →</b></a>
+<a class="material-card" href="{{ url_for('material_detail', topic='process') }}"><div class="material-visual process">▦</div><span class="tag">MODUL 02</span><h2>Perangkat Proses</h2><p>Komponen yang mengolah data dan instruksi.</p><b>Pelajari materi →</b></a>
+<a class="material-card" href="{{ url_for('material_detail', topic='output') }}"><div class="material-visual output">▣</div><span class="tag">MODUL 03</span><h2>Perangkat Output</h2><p>Perangkat yang menampilkan hasil pengolahan.</p><b>Pelajari materi →</b></a>
+<a class="material-card" href="{{ url_for('material_detail', topic='storage') }}"><div class="material-visual storage">▤</div><span class="tag">MODUL 04</span><h2>Perangkat Penyimpanan</h2><p>Komponen untuk menyimpan data digital.</p><b>Pelajari materi →</b></a>
+</section>
+{% endblock %}
