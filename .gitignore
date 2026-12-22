@@ -1,0 +1,16 @@
+# Database lokal
+hardware_learn.db
+*.db
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment dan secret
+.env
+.venv/
+venv/
+
+# File sistem
+.DS_Store
+Thumbs.db
